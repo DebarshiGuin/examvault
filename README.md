@@ -88,6 +88,17 @@ Exam Vault follows a dependency-free static architecture. Academic content is se
 
 The platform requires no frontend framework, database, external mathematical rendering library or authentication service.
 
+## Documentation
+
+- [Design and Engineering Specification](DESIGN.md) — 
+  Comprehensive documentation covering the design system, 
+  academic content standards, application architecture, 
+  storage compatibility, deployment procedures and 
+  regression testing requirements.
+
+All future development should follow the standards 
+defined in the design specification.
+
 ## Running Locally
 
 Clone or download this repository and serve the website using any static HTTP server.
@@ -110,7 +121,11 @@ Exam Vault does not require registration or maintain a centralized database of p
 
 ## Deployment
 
-The production website is hosted on Cloudflare Workers using static asset delivery.
+Exam Vault is hosted on Cloudflare Workers using static asset delivery.
+
+Continuous deployment is configured through GitHub integration. Changes committed to the `main` branch automatically trigger a production deployment.
+
+Deployment configuration is maintained in `wrangler.jsonc`, while `.assetsignore` excludes non-public repository files.
 
 **Production URL:** https://examvault.letmecook.workers.dev/
 
@@ -128,6 +143,8 @@ Development focuses on academic accuracy, content completeness, interface consis
 Suggestions, academic corrections and bug reports are welcome through GitHub Issues.
 
 When reporting an academic error, include the subject, question identifier and relevant correction. For interface issues, include the browser, device and steps required to reproduce the problem.
+
+Contributors should review [DESIGN.md](DESIGN.md) before submitting changes to ensure consistency with the project's academic, visual and engineering standards.
 
 ## Disclaimer
 
