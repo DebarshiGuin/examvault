@@ -1,0 +1,10 @@
+.git/
+.github/
+node_modules/
+README.md
+DESIGN.md
+LICENSE
+wrangler.jsonc
+wrangler.toml
+*.zip
+.env*
