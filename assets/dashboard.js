@@ -16,7 +16,7 @@
   const retry=document.createElement('button');retry.type='button';retry.textContent='Retry';catalogNotice.append(catalogMessage,retry);$('study-strip').before(catalogNotice);
   let loading=false;
   async function loadCatalog(){if(loading)return;loading=true;retry.disabled=true;if(!catalogNotice.hidden)catalogMessage.textContent='Loading study statistics…';
-    try{const r=await fetch('./assets/catalog.json?v=4.0.3',{cache:'no-cache'});if(!r.ok)throw new Error('Catalog unavailable');catalog=ExamStudy.checkedCatalog(await r.json());render();catalogNotice.hidden=true;}
+    try{const r=await fetch('./assets/catalog.json?v=4.1.0',{cache:'no-cache'});if(!r.ok)throw new Error('Catalog unavailable');catalog=ExamStudy.checkedCatalog(await r.json());render();catalogNotice.hidden=true;}
     catch{catalog=[];$('study-strip').hidden=true;document.querySelectorAll('.subject-progress').forEach(p=>p.hidden=true);catalogMessage.textContent='Study statistics could not load. Your saved data and question banks are still available.';catalogNotice.hidden=false;}
     finally{loading=false;retry.disabled=false;}
   }

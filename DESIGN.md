@@ -1,6 +1,6 @@
 ---
 name: Exam Vault
-version: 4.0.3
+version: 4.1.0
 specification: Design, academic content, engineering and release contract
 repository: https://github.com/DebarshiGuin/examvault
 production: https://examvault.letmecook.workers.dev/
@@ -8,9 +8,9 @@ production: https://examvault.letmecook.workers.dev/
 
 # Exam Vault — DESIGN.md
 
-**Baseline: v4.0.3 | 11 December 2026**
+**Baseline: v4.1.0 | 18 December 2026**
 
-This specification governs all future changes to Exam Vault. It supersedes older SEM/7 and v3.x design specifications. The released v4.0.3 archive is the implementation reference; this document describes its contracts and the acceptance requirements for later releases. It is not a request to redesign the site from scratch.
+This specification governs all future changes to Exam Vault. It supersedes older SEM/7 and v3.x design specifications. The v4.1.0 repository build, based on the supplied v4.0.3 repository archive, is the implementation reference; this document describes its contracts and the acceptance requirements for later releases. It is not a request to redesign the site from scratch.
 
 ## 1. Product and non-negotiable rules
 
@@ -32,12 +32,14 @@ examvault/
 │   ├── dashboard.js
 │   ├── favicon.svg
 │   ├── question-bank.js
+│   ├── study-plan.js
 │   ├── study-store.js
 │   ├── styles.css
 │   ├── syllabus.js
 │   └── theme.js
 ├── index.html
 ├── syllabus.html
+├── study-plan.html
 ├── adaptive-signal-processing.html
 ├── satellite-communication.html
 ├── embedded-system.html
@@ -51,7 +53,7 @@ examvault/
 └── wrangler.jsonc
 ```
 
-The runtime consists of nine HTML pages and eight shared assets (17 files). The four root configuration/documentation files shown are repository-only. The v4.0.3 release ZIP contains only runtime files. Use relative URLs, including `./assets/`, so deployment and local HTTP previews work. Do not flatten or rename the assets directory. Do not expose raw PDFs, notes, scripts, backups, test screenshots or secrets in production.
+The runtime consists of ten HTML pages and nine shared assets (19 files). The four root configuration/documentation files shown are repository-only. The v4.1.0 GitHub release ZIP contains the flat runtime tree plus these four repository-only files (23 files). Use relative URLs, including `./assets/`, so deployment and local HTTP previews work. Do not flatten or rename the assets directory. Do not expose raw PDFs, notes, scripts, backups, test screenshots or secrets in production.
 
 | File | Responsibility |
 |---|---|
@@ -60,11 +62,12 @@ The runtime consists of nine HTML pages and eight shared assets (17 files). The 
 | `study-store.js` | Validated storage, migrations, state updates, counts, dashboard initialization, recovery |
 | `question-bank.js` | Search, filters, question state UI, notes, links, diagram viewer, keyboard navigation |
 | `dashboard.js` | Exam-date dialog, dashboard synchronization, catalog fallback/retry |
+| `study-plan.js` | Dated schedule navigation, independent checklist persistence and task progress |
 | `syllabus.js` | Semester/subject anchor navigation and opening target accordion |
 | `catalog.json` | Subject IDs, metadata, publication status, exact question IDs/counts |
 | `favicon.svg` | Existing cube-style identity; keep header/logo consistent |
 
-Version shared stylesheet/script references and catalog fetch URLs consistently (v4.0.3 uses `?v=4.0.3`). Update all HTML entry points together on release. Small inline bootstrap scripts are intentional; do not defer them blindly or duplicate entire application logic. No remote fetch of whole question-bank HTML for counts. Use embedded dashboard catalog and validated fallback.
+Version shared stylesheet/script references and catalog fetch URLs consistently (v4.1.0 uses `?v=4.1.0`). Update all HTML entry points together on release. Small inline bootstrap scripts are intentional; do not defer them blindly or duplicate entire application logic. No remote fetch of whole question-bank HTML for counts. Use embedded dashboard catalog and validated fallback.
 
 ## 3. Academic inventory and preservation baseline
 
@@ -162,13 +165,22 @@ Appearance & Data popover: existing mode selector, nine circular swatches, selec
 
 Effective v4.0.3 layout uses system sans for both display and body (`--display:var(--sans)`), monospace for codes and IDs, native math font fallback. Do not revive Georgia page headings from older specs. Body 16px/1.65, max page width 1000px, desktop gutter 28px, academic content max 884px, prose measure up to 72ch, desktop answer padding 20px 30px 24px. Preserve text readability at narrow widths and browser zoom. Use tabular numerals for counters/IDs, restrained hierarchy, 1px borders, small consistent radii (general 6px) and flat surfaces. No card hover lifts or distracting motion; respect reduced motion preferences.
 
-- Shared header: existing cube identity, Exam Vault label, Subjects and Syllabus navigation, appearance control, correct active state. Desktop 60px, mobile 54px. Header/footer must remain consistent across routes. Footer is a simple identity and browser-local-data notice. Keep skip link and semantic landmarks.
+- Shared header: existing cube identity, Exam Vault label, Subjects, Syllabus and Study plan navigation, appearance control, correct active state. Desktop 60px, mobile 54px. Header/footer must remain consistent across routes. Footer is a simple identity and browser-local-data notice. Keep skip link and semantic landmarks.
 - Major responsive rules: compact mobile layout at max 700px; extra adjustments below 360px; desktop dashboard metadata grid at min 900px; collapsed question toolbar sticky only from 701px width and 481px height. Expanded filters should not trap the viewport. Use measured toolbar height for anchor offset (`--filter-offset`), with ResizeObserver and resize handling. Test exact boundaries, short landscape and long translated/wrapping titles.
 - Dashboard: clear `Question bank` heading and compact semester sections, with syllabus buttons adjacent to respective semester headings (blue for VII, lavender for V), distinct from subject rows. Keep colored subject icons, course code, question count and arrow. No duplicate “Subjects” heading, no syllabus link masquerading as another subject row. Keep exam-date button aligned.
 - Subject rows: `.subject-row` grid has icon, `.subject-info`, arrow. On desktop `.subject-info` uses title and metadata in the same first row, progress in reserved 4px second row, `align-items:baseline`; metadata columns 84px and 94px at >=900px. On mobile the title, metadata and reserved track use three rows. `.subject-progress[hidden]` uses `visibility:hidden` with space reserved. Never collapse that track or center the metadata vertically against an expanding title+progress group. When one, several or no subjects have progress, names, codes, counts, icons and arrows retain the same positions and row heights. Handle long course codes without clipping or overflow.
 - Question bank: one compact toolbar, actual category tabs, search and Filters control; module, priority, quick-state/bookmark filters in collapsible panel; active filter count and clear-filter action. Keep results count and expand/collapse visible. Uniform compact title/metadata rows, no full organizer references sprawling across collapsed summaries. Preserve priority styling and all study controls inside each answer. No permanent oversized toolbars.
 - Syllabus: extracted academic syllabus only, two semester sections, seven subject accordions with existing anchor IDs. No semester selector, subject filter, search, external PDF/source links, coverage/source notes or extraneous navigation toolbar. Homepage links target `syllabus.html#semester-vii` and `#semester-v`; individual subject anchors use their page slug. `syllabus.js` opens a targeted subject and scrolls to it. Keep content and ordering, not invented hours/outcomes.
 - Icons: shared inline SVG sprite, consistent stroke style, accessible labels on icon-only actions; do not replace with emoji or arbitrary Unicode UI glyphs. Technical diagrams are a separate scope. Provide visible focus for keyboard navigation, usable mobile hit targets, semantic buttons/links, native dialog and labels; do not hide essential functionality on touch devices.
+
+### Study plan page (v4.1.0)
+
+- Keep the plan at `study-plan.html`, reachable from every shared header and a compact homepage link. Active navigation must identify the plan; the mobile label may shorten to “Plan” with an accessible full label.
+- Use the shared theme tokens, native disclosure rows, readable task text and responsive spacing. Preserve all five preparation/exam phases, 28 dated entries, 100 preparation rows, eight exam-week review rows, ten quick-check results, priority table and ten reserve rows. No content truncation or invented question mappings.
+- The schedule's question IDs and page numbers refer to the separate PDF banks (235 groups in the plan source), not the website's 224 groups. Link subject names to the relevant bank page, never blindly to question anchors. Retain the source provisional exam dates and verification links; do not overwrite personal exam dates.
+- Use Asia/Kolkata for today's date; highlight/open today's entry on initial load and support dated deep links. Before or after the schedule, jump to the first or last day. Quick checks remain collapsed initially to avoid spoiling answers.
+- Track the 80 required preparation tasks and eight exam-week review tasks independently from the 20 optional tasks. Completion is a checklist action, not exam attendance, mastery, question-bank progress or a streak event. Store versioned task IDs in `examvault-plan-2026-12-18-v1` (`{"version":1,"completed":["2026-12-18:1"]}`). Keep existing question-bank and backup schemas unchanged; the plan checklist is not included in those backups. Validate IDs before use, merge latest valid records on changes, synchronize across tabs, and avoid replacing invalid records. Storage failure permits tab-only changes with a visible notice.
+- Preserve the existing study-store, catalog, question content and syllabus. No extra frameworks, remote content requests or date-based removal of old tasks. On print, expand the schedule using the existing disclosure print lifecycle.
 
 ## 7. Highlighting and academic rendering
 
@@ -290,7 +302,7 @@ Open `http://localhost:8080/`. Use a local HTTP origin instead of `file://` for 
 3. Synchronize the external catalog, embedded dashboard catalog, per-subject bootstrap ID list, dashboard counts and progress max, course code, links, syllabus anchors, categories, page metadata and publication state. If introducing a new subject, extend validated subject keys, exam-date form, backups and any subject-specific navigation safely; never change existing stored keys.
 4. Compare all old and new question-group DOM trees and syllabus text. For visual-only work, compare after removing only intentional presentation wrappers and generated UI; preserve exact question titles/subparts, references, answer text, MathML trees, SVG geometry/IDs, table contents and code whitespace. Explicitly list authorized academic removals/corrections; no silent data loss.
 5. Run regression gates below. Inspect screenshots of actual rendered pages; do not treat a screenshot, static parse or simulated storage test as equivalent to full integration testing.
-6. Bump version references consistently; verify no stale asset version URLs or old catalog IDs. Update README/project version and this DESIGN.md as necessary. Prepare a complete flat runtime ZIP, `ExamVault-vX.Y.Z-final.zip`, with only the 17 deployable files for the current seven-subject release. Deliver documentation separately if requested. No nested root wrapper, no old builds mixed in.
+6. Bump version references consistently; verify no stale asset version URLs or old catalog IDs. Update README/project version and this DESIGN.md as necessary. Prepare a complete flat runtime ZIP, `ExamVault-vX.Y.Z-final.zip`, with the 19 deployable files for the current seven-subject release, or a complete flat repository ZIP including README.md, DESIGN.md, .assetsignore and wrangler.jsonc when requested for GitHub. No nested root wrapper, no old builds mixed in.
 7. For GitHub deployment, commit all related changed files together, then inspect Cloudflare build/deploy logs and smoke-test the live site. Retain the current production origin and storage compatibility. If a regression is detected, revert the offending commit/redeploy a known-good version; do not clear user data to hide the bug.
 
 Use descriptive commit messages, e.g. `fix: align dashboard subject metadata`, `feat: improve academic equation rendering`, `docs: update design specification for v4.0.3`. For a user request to provide a build, supply a real verified download link and report changed files, intentional decisions and test limitations. Do not claim “error-free” without evidence.
@@ -309,7 +321,7 @@ A release is acceptable only after applicable checks pass. For untested checks, 
 
 ### B. Appearance and responsive rendering
 
-- [ ] Test all nine pages in Light, Dark and AMOLED and each of nine accents. Test at 320, 360, 390, 699, 700, 701, 768, 899, 900, 1024 and 1440px (or equivalent breakpoint coverage), plus short landscape and zoom. Prioritize all 27 appearances on every subject with expanded answers and key elements. Record the actual tested matrix rather than asserting all combinations if sampled.
+- [ ] Test all ten pages in Light, Dark and AMOLED and each of nine accents. Test at 320, 360, 390, 699, 700, 701, 768, 899, 900, 1024 and 1440px (or equivalent breakpoint coverage), plus short landscape and zoom. Prioritize all 27 appearances on every subject with expanded answers and key elements. Record the actual tested matrix rather than asserting all combinations if sampled.
 - [ ] No horizontal page overflow, overlap, clipped text, misplaced icons, excessive empty space or inaccessible controls. Wide academic elements contain their own scrolling. Long POM/Nano titles and DSP categories remain usable.
 - [ ] All theme/palette combinations: background, foreground, muted text, marks, equations, series colors, focus, pressed and hover states are readable. AMOLED main surfaces stay true black. Verify appearance persists on navigation, refresh, reset and cross-tab events; no default-theme flash.
 - [ ] Dashboard rows: compare coordinates of title, code, count, arrow, icon and row heights with zero/one/multiple subjects studied. Progress tracks never shift metadata. Syllabus links visually distinct and correct for both semesters. Test exam dialog at small screen heights.
@@ -324,6 +336,8 @@ A release is acceptable only after applicable checks pass. For untested checks, 
 - [ ] Exam date set/edit/clear, Today/Done/sorting, streak day boundaries, date validation, persistence; no fabricated dates. Check backup export/import/cancel, invalid data rejection, cross-tab updates, legacy migration, damaged record recovery byte preservation and recovery-write failure. No inadvertent deletion or replacement of valid data.
 - [ ] Diagram expand/zoom/reset/close, unique cloned IDs and marker/ARIA references, original untouched. Entrepreneurship series colors and label alignment preserved. Verify every figure fits or is viewable via contained scrolling/zoom.
 - [ ] Print preview/pagination: relevant visible questions expanded, hidden UI, all academic content reachable on paper, wide equations (sat D10/D07 and dsp N07), charts, code, highlights, and previous accordion state restored. Report if only width checks ran.
+
+- [ ] Study plan: compare every task and reference cell to source; verify all 28 dates, 88 required and 20 optional tasks, navigation, correct subject links without invented anchors, current-day behavior, checkbox persistence, optional-task independence, corrupt storage handling, theme switching and narrow layouts. Confirm task tracking does not mutate existing question-bank data.
 
 ### D. Hosting and quality gates
 
@@ -340,4 +354,6 @@ A release is acceptable only after applicable checks pass. For untested checks, 
 - **v4.0.2:** permanent subject progress including zero, early validated initialization, embedded catalog, restored button state and cached-page synchronization.
 - **v4.0.3:** 764 selective theme-aware academic highlights, improved native MathML presentation and stable dashboard alignment with reserved progress space and fixed desktop metadata columns.
 
-Native MathML rendering depends on browser support and available math fonts; consistent styling does not guarantee identical glyph metrics in every browser. Browser-local study data is not automatically synchronized across devices. The v4.0.3 archive was the inspected basis for this specification; current live GitHub content, Cloudflare connection/deployment, independent academic correctness and physical-device or cross-browser behavior are not certified by this document. The checklist states requirements for future work, not claims that every test has already run.
+- **v4.1.0:** Added the dated study plan, independent task tracking, navigation and updated repository documentation without changing the academic question banks.
+
+Native MathML rendering depends on browser support and available math fonts; consistent styling does not guarantee identical glyph metrics in every browser. Browser-local study data is not automatically synchronized across devices. The supplied v4.0.3 repository archive and the integrated v4.1.0 build are the inspected basis for this specification; current live GitHub content, Cloudflare connection/deployment, independent academic correctness and physical-device or cross-browser behavior are not certified by this document. The checklist states requirements for future work, not claims that every test has already run.

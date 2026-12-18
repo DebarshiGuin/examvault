@@ -6,7 +6,7 @@ Exam Vault brings together exam-oriented question banks, detailed theoretical ex
 
 [**Visit Exam Vault**](https://examvault.letmecook.workers.dev/)
 
-![Version](https://img.shields.io/badge/version-4.0.3-blue)
+![Version](https://img.shields.io/badge/version-4.1.0-blue)
 ![Status](https://img.shields.io/badge/status-stable-green)
 ![Dependencies](https://img.shields.io/badge/dependencies-zero-blue)
 ![Deployment](https://img.shields.io/badge/deployment-Cloudflare-F38020)
@@ -48,6 +48,15 @@ The platform currently contains 224 question groups, 2,617 mathematical expressi
 - Subject-specific syllabus coverage
 - Context-aware highlighting of important academic terminology
 - Native mathematical notation rendering
+
+### Study Plan
+
+- [Open the study plan](https://examvault.letmecook.workers.dev/study-plan.html): 18 December 2026 – 14 January 2027
+- 20 daily preparation schedules and eight exam-week entries, including recall, optional practice, exam timings and reserve questions
+- Date-based accordions, subject-bank links and a quick-check section for self-assessment
+- Separate browser-local task checklist with required and optional progress; completing tasks does not mark question groups as mastered
+
+The plan retains the source PDF question IDs and page references. These are not necessarily identical to website question IDs; match by topic in the linked question bank. The exam routine in the plan is provisional; check the latest official routine and admit card.
 
 ### Study and Revision
 
@@ -117,7 +126,7 @@ Run the command from the directory containing `index.html`. No dependency instal
 
 Study progress, bookmarks, personal notes, examination dates and appearance preferences are stored locally in the user's browser.
 
-Exam Vault does not require registration or maintain a centralized database of personal study activity. Users can export and restore their study data through the built-in backup functionality.
+Exam Vault does not require registration or maintain a centralized database of personal study activity. Users can export and restore their question-bank study data through the built-in backup functionality. The study-plan checklist is stored separately in this browser and is not included in the existing backup format.
 
 ## Deployment
 
@@ -131,10 +140,11 @@ Deployment configuration is maintained in `wrangler.jsonc`, while `.assetsignore
 
 ## Project Status
 
-- Current version: v4.0.3
+- Current version: v4.1.0
 - Development status: Stable
 - Published subjects: 7
 - Supported semesters: V and VII
+- Study plan: 18 December 2026 – 14 January 2027
 
 Development focuses on academic accuracy, content completeness, interface consistency, accessibility and performance.
 
